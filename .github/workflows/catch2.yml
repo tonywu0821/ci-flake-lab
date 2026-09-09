@@ -19,9 +19,9 @@ jobs:
         working-directory: catch2
       - run: cmake --build build -j
         working-directory: catch2
+      # Catch2's rule width is CATCH_CONFIG_CONSOLE_WIDTH, a compile-time define
+      # defaulting to 80, so every rule it draws is 79 characters whatever the
+      # terminal is. Nothing needs pinning here — unlike playwright, whose padding
+      # is taken from the terminal at run time and does vary.
       - run: ./build/flake_tests
         working-directory: catch2
-        env:
-          # Without this Catch2 picks a width from the terminal, and the width
-          # ends up inside the log as the length of every rule it draws.
-          CATCH_CONFIG_CONSOLE_WIDTH: '80'

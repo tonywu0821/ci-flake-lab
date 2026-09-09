@@ -7,17 +7,30 @@ on:
   schedule:
     - cron: '17 4 * * 1'
 
+# Two jobs, because XCTest names a case differently on each platform and there is
+# no way to see both from one of them.
 jobs:
-  test:
-    name: swift test
-    # macOS, because that is where Swift CI actually runs and because XCTest
-    # names a case differently there: `-[Module.Class method]` rather than
-    # Linux's `Class.method`.
+  macos:
+    name: swift test (macos)
+    # Apple's XCTest, which names a case `-[Module.Class method]`. Whether
+    # swift-corelibs-xctest on Linux agrees is what the other job is for.
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       # swift-testing needs Swift 6, which is the default toolchain on this
       # image. Printed rather than pinned, so the log says which one produced it.
+      - run: swift --version
+      - run: swift test
+        working-directory: swift
+
+  linux:
+    name: swift test (linux)
+    runs-on: ubuntu-latest
+    # The official image rather than a toolchain action: swift-corelibs-xctest is
+    # a different implementation from Apple's, and this is the one that ships it.
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
       - run: swift --version
       - run: swift test
         working-directory: swift
