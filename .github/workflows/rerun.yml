@@ -27,6 +27,9 @@ on:
         gradle,
         dotnet,
         node-test,
+        gtest,
+        catch2,
+        swift,
       ]
     types: [completed]
 

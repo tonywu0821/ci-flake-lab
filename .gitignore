@@ -6,3 +6,8 @@ playwright/test-results/
 playwright/playwright-report/
 __pycache__/
 .pytest_cache/
+
+# cmake and swiftpm build trees
+build/
+.build/
+.swiftpm/

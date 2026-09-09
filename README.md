@@ -60,6 +60,10 @@ red and produces nothing useful — mixing them in would spoil the reliable ones
 | `maven` | Surefire, naming the test `ClassName.methodName` — while `@DisplayName` gives the same test a second, human name that appears elsewhere in the same log |
 | `gradle` | the same JUnit tests reported as `ClassName > methodName FAILED`, and only because `testLogging` was configured — by default Gradle says almost nothing, so two projects on the same runner can produce entirely different logs |
 | `dotnet` | fully qualified `Namespace.Class.Method`, with theory cases carrying their arguments in brackets |
+| `gtest` | `Suite.Test`, printed once inline and again in a footer list — where the footer, and only the footer, appends `, where GetParam() = …` to a parameterised name. The file is on the line *above* the failure, and it is an absolute path on the runner rather than a repo-relative one |
+| `ctest` | the same binary run through ctest, which shows none of that: one padded line per test, a list of numbered names at the end, and never a file or an assertion. Two jobs of one workflow with almost no output in common |
+| `catch2` | free-form test names in a box of dashes, sections nested in boxes of their own, and an uncaught exception rendered differently from a failed assertion |
+| `swift` | one log holding two unrelated formats, because `swift test` runs XCTest and swift-testing together. XCTest names a case `-[Module.Class method]` and gives a duration in `(0.002 seconds)`; swift-testing names it with a string, nests suites, and records an issue at `file:line:column` |
 
 Every fixture has the same shape — a passing test, a test that fails only on the
 first attempt, and a nested suite — so what differs between two logs is the format
