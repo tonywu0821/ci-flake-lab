@@ -1,0 +1,42 @@
+name: gtest
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+
+# Two jobs, because ctest does not show gtest's output — it shows its own, one
+# line per test plus a list of names at the end, and never the file or the
+# assertion. The same binary, two logs with almost nothing in common.
+jobs:
+  console:
+    name: gtest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # cmake and a C++ toolchain are preinstalled on the runner image;
+      # googletest itself is fetched by CMakeLists.txt.
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+        working-directory: gtest
+      - run: cmake --build build -j
+        working-directory: gtest
+      # GTEST_COLOR is off by default with no TTY, but the runner sets CI, and
+      # being explicit keeps the stored log free of escape codes either way.
+      - run: ./build/flake_tests
+        working-directory: gtest
+        env:
+          GTEST_COLOR: 'no'
+
+  ctest:
+    name: ctest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+        working-directory: gtest
+      - run: cmake --build build -j
+        working-directory: gtest
+      - run: ctest --test-dir build --output-on-failure
+        working-directory: gtest
