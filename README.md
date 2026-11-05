@@ -39,6 +39,14 @@ as an `if: failure()` step.
 their own workflow because a random failure on the *second* attempt leaves the run
 red and produces nothing useful — mixing them in would spoil the reliable ones.
 
+## Keeping scheduled workflows active
+
+`keepalive.yml` updates `.github/keepalive` and commits it on the first of each
+month at 04:23 UTC, preventing GitHub's 60-day repository inactivity cutoff.
+It uses `GITHUB_TOKEN`, so these bot pushes do not trigger the fixture workflows.
+The workflow can also be dispatched manually; it needs permission to push directly
+to the default branch.
+
 ## What each fixture shows
 
 | Fixture | Output worth looking at |

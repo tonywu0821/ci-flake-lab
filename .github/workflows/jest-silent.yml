@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # A public repo's scheduled workflows are disabled after 60 days without any
-  # activity in the repo, so this doubles as the thing that keeps the repo awake.
   schedule:
     - cron: '17 4 * * 1'
 
